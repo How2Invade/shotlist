@@ -2,7 +2,6 @@ import { CopilotKit } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 // fonts are bundled from npm, so the site never depends on Google Fonts loading
 import "@fontsource-variable/inter";
-import "@fontsource/instrument-serif";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
@@ -13,7 +12,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body>
         {/* every page talks to the agent through /api/copilotkit */}
         <CopilotKit runtimeUrl="/api/copilotkit" showDevConsole={false}>

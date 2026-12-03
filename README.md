@@ -38,7 +38,7 @@ There is one source of truth: the AG-UI agent state (`agent.state`).
 - **Components are small and dumb.** `useBoard` is the only place that talks to the agent. `Storyboard` owns the edit logic, while `ShotCard` and `Timeline` just render props and report changes.
 - **Backup models:** free Gemini models sometimes return 503 ("high demand"). The agent uses Pydantic AI's `FallbackModel`, so if one model is busy the next one answers and the user never sees the error.
 - **Agent split into three files:** data (`state.py`), brain (`director.py`) and server (`main.py`). Each one has a single job, so the agent can be tested without the server and swapped without touching the data.
-- **Look and feel:** dark "editing suite" background with paper-like cards, like a printed storyboard pinned to a wall. The timeline is borrowed from editing apps, since that is how creators already think about length. Serif for what happens in frame, mono only for numbers. The red dot is the camera's record light. Fonts are bundled from npm, so nothing depends on Google Fonts loading.
+- **Look and feel:** paper-like shot cards, like a printed storyboard, and a timeline borrowed from editing apps, since that is how creators already think about length. One sans-serif typeface, with mono only for numbers. Light and dark themes use the same CSS variable names, so one class on `<html>` switches the whole app and components never need to know which theme is on. Fonts are bundled from npm, so nothing depends on Google Fonts loading.
 
 ## Project structure
 
@@ -53,6 +53,7 @@ lib/board.ts              Types and helpers
 components/Storyboard.tsx Board header, edits, drag to reorder, AI change highlight
 components/ShotCard.tsx   One editable shot
 components/Timeline.tsx   Length bar
+components/ThemeToggle.tsx Light / dark switch, remembered per browser
 ```
 
 ## Run it locally

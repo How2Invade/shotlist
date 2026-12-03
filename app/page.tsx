@@ -1,6 +1,7 @@
 "use client";
 import { CopilotChat, useConfigureSuggestions } from "@copilotkit/react-core/v2";
 import Storyboard from "@/components/Storyboard";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Home() {
   // quick prompts shown above the chat box
@@ -15,10 +16,10 @@ export default function Home() {
 
   return (
     <main className="app">
-      <aside className="chat dark">
+      <aside className="chat">
         <header className="brand">
-          <span className="rec" aria-hidden />
           <h1>Shotlist</h1>
+          <ThemeToggle />
         </header>
         <CopilotChat className="chat-body" labels={{ chatInputPlaceholder: "Describe your shoot...", welcomeMessageText: "What are we shooting?" }} />
       </aside>
