@@ -5,17 +5,18 @@ import os
 from ag_ui.core import EventType, StateSnapshotEvent
 from dotenv import load_dotenv
 from pydantic_ai import Agent, RunContext
+from pydantic_ai.models.fallback import FallbackModel
 from pydantic_ai.ui import StateDeps
 
 from state import Board
 
 load_dotenv()  # puts GOOGLE_API_KEY from .env into the environment
 
+# if the main Gemini model is busy (Google returns 503), the next one in line answers instead
+model = FallbackModel("google:gemini-3.8-flash", "google:gemini-3.5-flash-lite", "google:gemini-3.1-flash-lite")
+
 # StateDeps[Board] means every run gets the current board (sent by the website) as ctx.deps.state
-director = Agent(
-    os.getenv("MODEL", "google:gemini-3.8-flash"),
-    deps_type=StateDeps[Board],
-)
+director = Agent(os.getenv("MODEL") or model, deps_type=StateDeps[Board])
 
 
 @director.instructions
