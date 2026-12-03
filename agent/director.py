@@ -3,10 +3,13 @@
 import os
 
 from ag_ui.core import EventType, StateSnapshotEvent
+from dotenv import load_dotenv
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.ui import StateDeps
 
 from state import Board
+
+load_dotenv()  # puts GOOGLE_API_KEY from .env into the environment
 
 # StateDeps[Board] means every run gets the current board (sent by the website) as ctx.deps.state
 director = Agent(
