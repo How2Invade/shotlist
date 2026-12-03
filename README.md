@@ -56,24 +56,34 @@ components/Timeline.tsx   Length bar
 
 ## Run it locally
 
-You need Node 20+, Python 3.11+ and a Gemini API key (free at aistudio.google.com).
+You need Node 20+, Python 3.11+ and a Gemini API key (free at aistudio.google.com/apikey).
+
+1. Create `agent/.env` with your key:
+
+```
+GOOGLE_API_KEY=your_key
+```
+
+2. Start the agent:
 
 ```bash
-# 1. agent
 cd agent
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then paste your key into .env
-uvicorn main:app --port 8000
+python -m uvicorn main:app --port 8000
+```
 
-# 2. frontend (new terminal, repo root)
+3. Start the frontend in a new terminal, from the repo root:
+
+```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. To try another Gemini model, set `MODEL` in `agent/.env`, e.g. `MODEL=google-gla:gemini-3.1-pro-preview`.
+Open http://localhost:3000.
 
-For deploys, set `AGENT_URL` on the frontend to the agent's public URL.
+The frontend finds the agent at `http://localhost:8000/` by default. When deploying, set `AGENT_URL` to the agent's public URL. To try another Gemini model, set `MODEL` in `agent/.env`, e.g. `MODEL=google-gla:gemini-3.1-pro-preview`.
 
 ## What I would add next
 
