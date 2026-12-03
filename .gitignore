@@ -1,0 +1,17 @@
+# dependencies and builds
+node_modules
+.next
+agent/.venv
+__pycache__
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# secrets (api keys stay on my machine)
+.env
+.env.local
+
+# jupyter stuff from following the tutorial
+.ipynb_checkpoints
+.virtual_documents
+*.ipynb
