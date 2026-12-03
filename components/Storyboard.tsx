@@ -77,6 +77,12 @@ export default function Storyboard() {
       <button className="add" onClick={() => setShots([...board.shots, newShot()])}>
         <Plus size={15} /> Add shot
       </button>
+
+      <footer className="credit">
+        Made by Meet Mangaonkar ·{" "}
+        <a href="https://github.com/How2Invade" target="_blank" rel="noreferrer">GitHub</a> ·{" "}
+        <a href="https://meetmangaonkar.me" target="_blank" rel="noreferrer">Portfolio</a>
+      </footer>
     </section>
   );
 }

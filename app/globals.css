@@ -131,6 +131,10 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .add { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 10px 16px; border: 1px dashed var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
 .add:hover { color: var(--text); border-color: var(--text); }
 
+.credit { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.credit a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.credit a:hover { text-decoration-color: var(--text); }
+
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; grid-template-rows: 1fr 50dvh; }
   .chat { order: 2; border-right: 0; border-top: 1px solid var(--line); }

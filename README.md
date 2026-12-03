@@ -18,11 +18,24 @@ I shoot and edit videos for brands, and the most annoying part is always pre-pro
 ## How shared state works
 
 ```
- Browser (React)                    Next.js API route               Python
- ┌───────────────────┐   AG-UI    ┌──────────────────┐   AG-UI   ┌──────────────────┐
- │ useBoard()        │ ─────────▶ │ CopilotRuntime   │ ────────▶ │ Pydantic AI agent│
- │  agent.state      │ ◀───────── │  (HttpAgent)     │ ◀──────── │  StateDeps[Board]│
- └───────────────────┘  events    └──────────────────┘   events  └──────────────────┘
+  You type "30 sec cafe reel"            You edit, lock or drag a shot
+              │                                       │
+              ▼                                       ▼
+ ┌───────────────────────────────────────────────────────────────┐
+ │  Website (Next.js + CopilotKit)                               │
+ │  Chat on the left, storyboard on the right                    │
+ │  Holds the ONE shared board that both sides edit              │
+ └───────────────────────────────────────────────────────────────┘
+              │  sends: your message + the current board
+              ▼
+ ┌───────────────────────────────────────────────────────────────┐
+ │  Agent (Python + Pydantic AI)                                 │
+ │  Reads the board, asks Gemini, calls update_board()           │
+ │  Locked shots are restored here, whatever the AI sends        │
+ └───────────────────────────────────────────────────────────────┘
+              │  sends back: chat reply + the new board (AG-UI events)
+              ▼
+     The storyboard redraws, and changed cards flash
 ```
 
 There is one source of truth: the AG-UI agent state (`agent.state`).
