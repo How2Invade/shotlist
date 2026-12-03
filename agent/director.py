@@ -12,11 +12,16 @@ from state import Board
 
 load_dotenv()  # puts GOOGLE_API_KEY from .env into the environment
 
-# if the main Gemini model is busy (Google returns 503), the next one in line answers instead
-model = FallbackModel("google:gemini-3.8-flash", "google:gemini-3.5-flash-lite", "google:gemini-3.1-flash-lite")
+# free Gemini models get busy, so if one fails or is slow the next one in line answers
+model = FallbackModel("google:gemini-3.5-flash-lite", "google:gemini-3.8-flash", "google:gemini-3.1-flash-lite")
 
-# StateDeps[Board] means every run gets the current board (sent by the website) as ctx.deps.state
-director = Agent(os.getenv("MODEL") or model, deps_type=StateDeps[Board])
+director = Agent(
+    os.getenv("MODEL") or model,
+    # StateDeps[Board] means every run gets the current board (sent by the website) as ctx.deps.state
+    deps_type=StateDeps[Board],
+    # fail fast instead of waiting on a busy model, and skip "thinking" since this task is simple
+    model_settings={"timeout": 30, "max_retries": 0, "thinking": False},
+)
 
 
 @director.instructions
