@@ -13,7 +13,7 @@ load_dotenv()  # puts GOOGLE_API_KEY from .env into the environment
 
 # StateDeps[Board] means every run gets the current board (sent by the website) as ctx.deps.state
 director = Agent(
-    os.getenv("MODEL", "google-gla:gemini-flash-latest"),
+    os.getenv("MODEL", "google:gemini-3.8-flash"),
     deps_type=StateDeps[Board],
 )
 

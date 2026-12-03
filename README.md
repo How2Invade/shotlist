@@ -83,7 +83,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-The frontend finds the agent at `http://localhost:8000/` by default. When deploying, set `AGENT_URL` to the agent's public URL. To try another Gemini model, set `MODEL` in `agent/.env`, e.g. `MODEL=google-gla:gemini-3.1-pro-preview`.
+The frontend finds the agent at `http://localhost:8000/` by default. When deploying, set `AGENT_URL` to the agent's public URL. To try another Gemini model, set `MODEL` in `agent/.env`, e.g. `MODEL=google:gemini-3.5-flash-lite`.
 
 ## What I would add next
 
