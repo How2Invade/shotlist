@@ -2,6 +2,7 @@
 
 import os
 
+from ag_ui.core import EventType, StateSnapshotEvent
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.ui import StateDeps
 
@@ -30,3 +31,16 @@ Rules:
 Current board:
 {ctx.deps.state.model_dump_json(indent=2)}
 """
+
+
+@director.tool
+def update_board(ctx: RunContext[StateDeps[Board]], board: Board) -> StateSnapshotEvent:
+    """Replace the storyboard shown to the user."""
+    # the prompt asks the AI not to touch locked shots, but this makes sure of it:
+    # whatever the AI sends, my locked version of a shot wins
+    locked = {s.id: s for s in ctx.deps.state.shots if s.locked}
+    board.shots = [locked.pop(s.id, s) for s in board.shots] + list(locked.values())
+
+    ctx.deps.state = board
+    # a state snapshot is the AG-UI event that tells the website "here is the new board"
+    return StateSnapshotEvent(type=EventType.STATE_SNAPSHOT, snapshot=board.model_dump())
