@@ -13,7 +13,12 @@ from state import Board
 load_dotenv()  # puts GOOGLE_API_KEY from .env into the environment
 
 # free Gemini models get busy, so if one fails or is slow the next one in line answers
-model = FallbackModel("google:gemini-3.5-flash-lite", "google:gemini-3.8-flash", "google:gemini-3.1-flash-lite")
+model = FallbackModel(
+    "google:gemini-3.5-flash-lite",
+    "google:gemini-3.6-flash",
+    "google:gemini-3.8-flash",
+    "google:gemini-3.1-flash-lite",
+)
 
 director = Agent(
     os.getenv("MODEL") or model,
