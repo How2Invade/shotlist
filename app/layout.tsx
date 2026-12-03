@@ -1,12 +1,10 @@
 import { CopilotKit } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+// fonts are bundled from npm, so the site never depends on Google Fonts loading
+import "@fontsource-variable/inter";
+import "@fontsource/instrument-serif";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-
-// next/font downloads the fonts at build time and serves them from our own site
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata = {
   title: "Shotlist",
@@ -15,7 +13,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en">
       <body>
         {/* every page talks to the agent through /api/copilotkit */}
         <CopilotKit runtimeUrl="/api/copilotkit" showDevConsole={false}>
